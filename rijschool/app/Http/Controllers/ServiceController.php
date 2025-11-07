@@ -13,7 +13,6 @@ class ServiceController extends Controller
     {
         $services = Service::orderBy('name')->get();
 
-        // Let op: jouw view staat in resources/views/layouts/index.blade.php
-        return view('layouts.index', compact('services'));
+       return view('layouts.Service', compact('services'));
     }
 }
