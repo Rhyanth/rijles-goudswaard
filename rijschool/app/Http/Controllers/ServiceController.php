@@ -13,6 +13,6 @@ class ServiceController extends Controller
     {
         $services = Service::orderBy('name')->get();
 
-       return view('layouts.Service', compact('services'));
+       return view('layouts.service', compact('services'));
     }
 }

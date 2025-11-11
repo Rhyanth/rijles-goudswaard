@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Onze diensten — Rijschool</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
 </head>
 
 <body class="bg-slate-50 text-slate-900 font-sans">
@@ -14,8 +13,34 @@
     <header class="bg-white border-b">
         <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
             <a href="/" class="flex items-center gap-3">
-                <img src="{{ asset('/images/rijschoolLogo.jpg') }}" alt="Rijschool logo" class="h-10 w-auto">
+                <img src="{{ asset('images/rijschoolLogo.jpg') }}" alt="Rijschool logo" class="h-10 w-auto">
             </a>
+
+            {{-- Breeze login/registratie navigatie --}}
+            <nav class="flex items-center gap-4">
+                @auth
+                    <a href="{{ url('/dashboard') }}" class="text-sm font-medium text-blue-900 hover:underline">
+                        Dashboard
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit"
+                            class="text-sm font-medium text-slate-600 hover:text-red-600 transition">
+                            Uitloggen
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}"
+                        class="text-sm font-medium text-blue-900 hover:underline">
+                        Inloggen
+                    </a>
+                    <a href="{{ route('register') }}"
+                        class="inline-flex items-center px-3 py-2 rounded-lg border border-blue-900 text-blue-900 text-sm font-medium 
+                               hover:bg-blue-900 hover:text-white transition duration-300">
+                        Registreren
+                    </a>
+                @endauth
+            </nav>
         </div>
     </header>
 
@@ -44,7 +69,7 @@
                 @foreach($services as $service)
                     <article
                         class="bg-white rounded-2xl border-2 border-blue-900/10 shadow-sm p-6 flex flex-col 
-                                   hover:border-blue-900 hover:shadow-lg hover:scale-[1.02] transition duration-300 ease-out">
+                               hover:border-blue-900 hover:shadow-lg hover:scale-[1.02] transition duration-300 ease-out">
 
                         <div class="flex items-start gap-4">
                             <div
@@ -91,7 +116,8 @@
     </main>
 
     <!-- Modal -->
-    <div id="serviceModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div id="serviceModal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 transition-opacity duration-300 ease-in-out">
         <div class="bg-white rounded-2xl max-w-lg w-full mx-4 p-6 relative shadow-xl">
             <button id="closeModal"
                 class="absolute top-3 right-3 text-slate-500 hover:text-slate-800 text-xl">&times;</button>
@@ -101,10 +127,10 @@
         </div>
     </div>
 
-
     <footer class="text-center py-6 text-sm text-slate-500">
         &copy; {{ date('Y') }} Rijschool — Alle rechten voorbehouden
     </footer>
+
 
 </body>
 
