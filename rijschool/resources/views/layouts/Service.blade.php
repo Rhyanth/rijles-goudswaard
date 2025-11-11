@@ -128,7 +128,7 @@
     </div>
 
     <footer class="text-center py-6 text-sm text-slate-500">
-        &copy; {{ date('Y') }} Rijschool — Alle rechten voorbehouden
+        &copy; {{ date('Y') }} goudswaard — Alle rechten voorbehouden
     </footer>
 
 
