@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\VideoController;
+use App\Http\Controllers\TrialLessonController;
 
 // Homepagina
 Route::get('/', function () {
@@ -28,9 +29,18 @@ Route::middleware('auth')->group(function () {
 
     // Video routes: volledige CRUD
     Route::resource('videos', VideoController::class)->except(['show']);
+
+    // Admin pagina overzicht proeflessen
+    Route::resource('adminproefles', TrialLessonController::class)->except(['show']);
 });
 
 // Klanten pagina: view-only, geen auth verplicht
 Route::get('/leer-video', [VideoController::class, 'showAll'])->name('videos.showAll');
+
+// =======================
+// Routes voor Boek Proefles (bezoekers)
+// =======================
+Route::get('/proefles', [TrialLessonController::class, 'create'])->name('proefles.create');
+Route::post('/proefles', [TrialLessonController::class, 'store'])->name('proefles.store');
 
 require __DIR__.'/auth.php';

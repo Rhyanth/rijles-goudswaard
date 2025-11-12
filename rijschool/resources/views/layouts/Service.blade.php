@@ -24,19 +24,16 @@
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit"
-                            class="text-sm font-medium text-slate-600 hover:text-red-600 transition">
+                        <button type="submit" class="text-sm font-medium text-slate-600 hover:text-red-600 transition">
                             Uitloggen
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}"
-                        class="text-sm font-medium text-blue-900 hover:underline">
+                    <a href="{{ route('login') }}" class="text-sm font-medium text-blue-900 hover:underline">
                         Inloggen
                     </a>
-                    <a href="{{ route('register') }}"
-                        class="inline-flex items-center px-3 py-2 rounded-lg border border-blue-900 text-blue-900 text-sm font-medium 
-                               hover:bg-blue-900 hover:text-white transition duration-300">
+                    <a href="{{ route('register') }}" class="inline-flex items-center px-3 py-2 rounded-lg border border-blue-900 text-blue-900 text-sm font-medium 
+                                   hover:bg-blue-900 hover:text-white transition duration-300">
                         Registreren
                     </a>
                 @endauth
@@ -67,49 +64,50 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($services as $service)
-                    <article
-                        class="bg-white rounded-2xl border-2 border-blue-900/10 shadow-sm p-6 flex flex-col 
-                               hover:border-blue-900 hover:shadow-lg hover:scale-[1.02] transition duration-300 ease-out">
+                            <article
+                                class="bg-white rounded-2xl border-2 border-blue-900/10 shadow-sm p-6 flex flex-col 
+                                           hover:border-blue-900 hover:shadow-lg hover:scale-[1.02] transition duration-300 ease-out">
 
-                        <div class="flex items-start gap-4">
-                            <div
-                                class="flex-none w-14 h-14 rounded-lg bg-slate-100 grid place-items-center text-xl font-semibold text-slate-700">
-                                @if($service->icon)
-                                    <img src="{{ asset($service->icon) }}" alt="{{ $service->name }}"
-                                        class="w-10 h-10 object-contain">
-                                @else
-                                    {{ strtoupper(substr($service->name, 0, 1)) }}
-                                @endif
-                            </div>
-
-                            <div class="flex-1">
-                                <h3 class="text-lg font-semibold">{{ $service->name }}</h3>
-                                <p class="mt-1 text-sm text-slate-500">{{ $service->description }}</p>
-                            </div>
-
-                            @if($service->price)
-                                <div class="text-right flex-none">
-                                    <div class="text-sm text-slate-500">Vanaf</div>
-                                    <div class="text-lg font-semibold text-blue-900">
-                                        &euro;{{ number_format($service->price, 2, ',', '.') }}
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="flex-none w-14 h-14 rounded-lg bg-slate-100 grid place-items-center text-xl font-semibold text-slate-700">
+                                        @if($service->icon)
+                                            <img src="{{ asset($service->icon) }}" alt="{{ $service->name }}"
+                                                class="w-10 h-10 object-contain">
+                                        @else
+                                            {{ strtoupper(substr($service->name, 0, 1)) }}
+                                        @endif
                                     </div>
+
+                                    <div class="flex-1">
+                                        <h3 class="text-lg font-semibold">{{ $service->name }}</h3>
+                                        <p class="mt-1 text-sm text-slate-500">{{ $service->description }}</p>
+                                    </div>
+
+                                    @if($service->price)
+                                        <div class="text-right flex-none">
+                                            <div class="text-sm text-slate-500">Vanaf</div>
+                                            <div class="text-lg font-semibold text-blue-900">
+                                                &euro;{{ number_format($service->price, 2, ',', '.') }}
+                                            </div>
+                                        </div>
+                                    @endif
                                 </div>
-                            @endif
-                        </div>
 
-                        <div class="mt-6 flex items-center justify-between">
-                            <button type="button" class="text-sm font-medium text-blue-900 hover:underline open-modal"
-                                data-name="{{ $service->name }}" data-description="{{ $service->description }}"
-                                data-price="&euro;{{ number_format($service->price, 2, ',', '.') }}">
-                                Lees meer
-                            </button>
+                                <div class="mt-6 flex items-center justify-between">
+                                    <button type="button" class="text-sm font-medium text-blue-900 hover:underline open-modal"
+                                        data-name="{{ $service->name }}" data-description="{{ $service->description }}"
+                                        data-price="&euro;{{ number_format($service->price, 2, ',', '.') }}">
+                                        Lees meer
+                                    </button>
 
-                            <a href="#contact" class="inline-flex items-center px-3 py-2 rounded-lg border border-blue-900 text-blue-900 text-sm font-medium 
-                                          hover:bg-blue-900 hover:text-white transition duration-300">
-                                Boek proefles
-                            </a>
-                        </div>
-                    </article>
+                                    <a href="{{ route('triallessons.create') }}" class="inline-flex items-center px-3 py-2 rounded-lg border border-blue-900 text-blue-900 text-sm font-medium 
+                      hover:bg-blue-900 hover:text-white transition duration-300">
+                                        Boek proefles
+                                    </a>
+
+                                </div>
+                            </article>
                 @endforeach
             </div>
         </section>

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Video;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreVideoRequest;
 
 class VideoController extends Controller
 {
@@ -27,14 +27,9 @@ class VideoController extends Controller
     /**
      * Sla een nieuwe video op
      */
-    public function store(Request $request)
+    public function store(StoreVideoRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'youtube_url' => ['required','url','regex:/^(https?\:\/\/)?(www\.youtube\.com|youtu\.?be)\/.+$/'],
-        ]);
-
-        Video::create($request->only('title','description','youtube_url'));
+        Video::create($request->validated());
 
         return redirect()->route('videos.index')->with('success', 'Video toegevoegd!');
     }
@@ -51,14 +46,9 @@ class VideoController extends Controller
     /**
      * Update video
      */
-    public function update(Request $request, Video $video)
+    public function update(StoreVideoRequest $request, Video $video)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'youtube_url' => ['required','url','regex:/^(https?\:\/\/)?(www\.youtube\.com|youtu\.?be)\/.+$/'],
-        ]);
-
-        $video->update($request->only('title','description','youtube_url'));
+        $video->update($request->validated());
 
         return redirect()->route('videos.index')->with('success', 'Video bijgewerkt!');
     }
@@ -69,7 +59,7 @@ class VideoController extends Controller
     public function destroy(Video $video)
     {
         $video->delete();
-        return redirect()->route('videos')->with('success', 'Video verwijderd!');
+        return redirect()->route('videos.index')->with('success', 'Video verwijderd!');
     }
 
     /**
