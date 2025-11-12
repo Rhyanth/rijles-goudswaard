@@ -14,12 +14,30 @@ class LessonPackage extends Model
         'description',
         'price',
         'is_popular',
-        'level'
+        'level',
     ];
 
-    // Eén pakket heeft veel lessen
+    /**
+     * Relatie: één pakket heeft veel lessen
+     */
     public function lessons()
     {
         return $this->hasMany(Lesson::class);
+    }
+
+    /**
+     * Optionele helper: geeft het aantal lessen in dit pakket
+     */
+    public function getLessonCountAttribute()
+    {
+        return $this->lessons()->count();
+    }
+
+    /**
+     * Optionele helper: formateer de prijs netjes
+     */
+    public function getFormattedPriceAttribute()
+    {
+        return '€' . number_format($this->price, 2);
     }
 }
