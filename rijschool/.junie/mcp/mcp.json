@@ -1,7 +1,6 @@
 {
     "mcpServers": {
         "laravel-boost": {
-            "command": "C:\\xampp\\php\\php.exe",
             "args": [
                 "C:\\wamp64\\www\\laravelrijschool\\rijschool\\artisan",
                 "boost:mcp"

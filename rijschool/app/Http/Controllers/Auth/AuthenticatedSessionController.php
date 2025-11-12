@@ -30,6 +30,7 @@ class AuthenticatedSessionController extends Controller
 
         // Na succesvol inloggen, ga naar de lespakkettenpagina
         return redirect()->intended('/lesson-packages');
+        return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**
