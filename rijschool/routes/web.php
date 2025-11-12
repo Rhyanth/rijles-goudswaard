@@ -7,18 +7,15 @@ use App\Http\Controllers\VideoController;
 use App\Http\Controllers\TrialLessonController;
 use App\Http\Controllers\LessonPackageController;
 
-
-// Homepagina
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
 | Hier definieer je alle routes voor je applicatie.
-|
+|--------------------------------------------------------------------------
 */
 
-// Homepagina (kan je teamgenoot laten beheren)
+// Homepagina (kan je teamgenoot beheren)
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
@@ -26,7 +23,7 @@ Route::get('/', function () {
 // Servicepagina
 Route::get('/service', [ServiceController::class, 'index'])->name('service.index');
 
-// Dashboard (beveiligd)
+// Dashboard (alleen voor ingelogde gebruikers)
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -44,12 +41,14 @@ Route::middleware('auth')->group(function () {
 
     // Admin pagina overzicht proeflessen
     Route::resource('adminproefles', TrialLessonController::class)->except(['show']);
-    return view('welcome'); // of route naar homepage van je team
-})->name('home');
+});
 
 // Overzicht van alle lessenpakketten
 Route::get('/lesson-packages', [LessonPackageController::class, 'index'])
     ->name('lesson-packages.index');
 
+// Detailpagina van een specifiek pakket
+Route::get('/lesson-packages/{package}', [LessonPackageController::class, 'show'])
+    ->name('lesson-packages.show');
 
-
+require __DIR__ . '/auth.php';
