@@ -55,7 +55,7 @@ Route::get('/dashboard', function () {
 
     // Admin pagina overzicht proeflessen
     Route::resource('adminproefles', TrialLessonController::class)->except(['show']);
-});
+
 
 // Overzicht van alle lessenpakketten
 Route::get('/lesson-packages', [LessonPackageController::class, 'index'])
