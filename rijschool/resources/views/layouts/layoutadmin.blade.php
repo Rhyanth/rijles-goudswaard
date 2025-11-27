@@ -96,8 +96,8 @@
                         </form>
                     </div> <!-- SLUIT TAG HIER -->
                 </div>
-                @endsection
-                <!-- end user -->
+            @endguest
+            <!-- end user -->
 
         </div>
         <!-- end right -->
@@ -133,8 +133,8 @@
                 <p class="uppercase text-xs text-gray-600 mb-4 tracking-wider">Admin</p>
                 <a href="{{ route('admin.routes.index') }}" class="mb-3 capitalize font-medium text-sm hover:text-teal-600
                     transition ease-in-out duration-500">Route admin</a>
-                <a href="{{ route('admin.pakketten.index') }}" class="mb-3 capitalize font-medium text-sm hover:text-teal-600 transition ease-in-out
-                    duration-500">Pakketten admin</a>
+{{--                <a href="{{ route('admin.pakketten.index') }}" class="mb-3 capitalize font-medium text-sm hover:text-teal-600 transition ease-in-out--}}
+{{--                    duration-500">Pakketten admin</a>--}}
 
 
                 <!-- links for logedin users -->

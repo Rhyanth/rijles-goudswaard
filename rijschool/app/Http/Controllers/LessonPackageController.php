@@ -1,34 +1,56 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
-use App\Models\LessonPackage;
+use App\Http\Controllers\Controller;
+use App\Models\Pakket;
 use Illuminate\Http\Request;
 
 class LessonPackageController extends Controller
 {
-    /**
-     * Toon een overzicht van alle lesson packages.
-     */
     public function index()
     {
-        // Haal alle pakketten op, eventueel gesorteerd op populariteit of aanmaakdatum
-        $packages = LessonPackage::withCount('lessons')
-            ->orderBy('is_popular', 'desc')
-            ->orderBy('created_at', 'desc')
-            ->paginate(12); // 12 pakketten per pagina
-
-        return view('lesson-packages.index', compact('packages'));
+        $pakketten = Pakket::all();
+        return view('admin.pakketten.index', compact('pakketten'));
     }
 
-    /**
-     * Toon een specifiek lesson package.
-     */
-    public function show(LessonPackage $package)
+    public function create()
     {
-        // Laad alle lessen bij dit pakket
-        $package->load('lessons');
+        return view('admin.pakketten.create');
+    }
 
-        return view('lesson-packages.show', compact('package'));
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric',
+            'description' => 'nullable|string',
+        ]);
+
+        Pakket::create($data);
+        return redirect()->route('admin.pakketten.index')->with('success', 'Pakket aangemaakt.');
+    }
+
+    public function edit(Pakket $pakket)
+    {
+        return view('admin.pakketten.edit', compact('pakket'));
+    }
+
+    public function update(Request $request, Pakket $pakket)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'price' => 'required|numeric',
+            'description' => 'nullable|string',
+        ]);
+
+        $pakket->update($data);
+        return redirect()->route('admin.pakketten.index')->with('success', 'Pakket bijgewerkt.');
+    }
+
+    public function destroy(Pakket $pakket)
+    {
+        $pakket->delete();
+        return redirect()->route('admin.pakketten.index')->with('success', 'Pakket verwijderd.');
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\TrialLessonController;
 use App\Http\Controllers\LessonPackageController;
+use App\Http\Controllers\Admin\AdminRouteController;
 
 // Publiek: bezoekers
 Route::get('/', function () {
@@ -29,17 +30,24 @@ Route::middleware(['auth'])->group(function () {
 
     });
 
-    // Admin routes (volledige CRUD)
+
     Route::middleware('auth', 'role:admin')->group(function () {
         Route::prefix('admin')->name('admin.')->group(function () {
-            Route::resource('routes', AdminRouteController::class);
+
             Route::get('/dashboard', function () {
-                return view('admin.dashboard');
+                return view('admin.dashboard', [
+                    'userCount' => \App\Models\User::count(),
+                    'packageCount' => 0,
+                    'lessonCount' => 0,
+                    'activeUsers' => \App\Models\User::where('created_at', '>=', now()->subDays(30))->count(),
+                    'activities' => []
+                ]);
             })->name('dashboard');
+
+            // Gebruik AdminRouteController (met de import hierboven)
+            Route::resource('routes', AdminRouteController::class);
         });
     });
-    return view('welcome');
-})->name('home');
 
 // Servicepagina
 Route::get('/service', [ServiceController::class, 'index'])->name('service.index');
@@ -55,6 +63,7 @@ Route::get('/dashboard', function () {
 
     // Admin pagina overzicht proeflessen
     Route::resource('adminproefles', TrialLessonController::class)->except(['show']);
+});
 
 
 // Overzicht van alle lessenpakketten
