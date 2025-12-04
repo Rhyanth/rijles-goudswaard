@@ -3,71 +3,55 @@
 namespace App\Http\Controllers;
 
 use App\Models\Video;
-use App\Http\Requests\StoreVideoRequest;
+use App\Models\Route;
+use Illuminate\Http\Request;
 
 class VideoController extends Controller
 {
-    /**
-     * Toon admin pagina met formulier en video-overzicht
-     */
     public function index()
     {
-        $videos = Video::all();
-        return view('layouts.addVideoadmin', compact('videos'));
+        $videos = Video::with('route')->orderBy('order')->paginate(15);
+        $routes = Route::orderBy('name')->get();
+        return view('admin.videos.index', compact('videos', 'routes'));
     }
 
-    /**
-     * Toon formulier voor video toevoegen
-     */
-    public function create()
+    public function showAll()
     {
-        return view('layouts.addVideoadmin');
+        $videos = Video::with('route')->orderBy('order')->paginate(15);
+        return view('user.videos.index', compact('videos'));
     }
 
-    /**
-     * Sla een nieuwe video op
-     */
-    public function store(StoreVideoRequest $request)
+    public function store(Request $request)
     {
-        Video::create($request->validated());
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'url' => 'required|url',
+            'route_id' => 'nullable|exists:routes,id',
+            'order' => 'nullable|integer|min:0',
+        ]);
 
-        return redirect()->route('videos.index')->with('success', 'Video toegevoegd!');
+        Video::create($validated);
+        return redirect()->route('admin.videos.index')->with('success', 'Video toegevoegd!');
     }
 
-    /**
-     * Formulier voor video bewerken
-     */
-    public function edit(Video $video)
+    public function update(Request $request, Video $video)
     {
-        $videos = Video::all();
-        return view('layouts.addVideoadmin', compact('video','videos'));
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'url' => 'required|url',
+            'route_id' => 'nullable|exists:routes,id',
+            'order' => 'nullable|integer|min:0',
+        ]);
+
+        $video->update($validated);
+        return redirect()->route('admin.videos.index')->with('success', 'Video bijgewerkt!');
     }
 
-    /**
-     * Update video
-     */
-    public function update(StoreVideoRequest $request, Video $video)
-    {
-        $video->update($request->validated());
-
-        return redirect()->route('videos.index')->with('success', 'Video bijgewerkt!');
-    }
-
-    /**
-     * Verwijder video
-     */
     public function destroy(Video $video)
     {
         $video->delete();
-        return redirect()->route('videos.index')->with('success', 'Video verwijderd!');
+        return redirect()->route('admin.videos.index')->with('success', 'Video verwijderd!');
     }
-
-    /**
-     * Klantenpagina: alle video's tonen
-     */
-    public function showAll()
-    {
-        $videos = Video::all();
-        return view('layouts.videos', compact('videos'));
-    }
-}
+}   
