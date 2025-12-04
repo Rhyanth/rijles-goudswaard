@@ -14,6 +14,7 @@ class ProfileController extends Controller
     /**
      * Display the user's profile form.
      */
+    public function edit(Request $request): View
     public function edit(Request $request)
     {
         // Check of gebruiker admin is
@@ -28,6 +29,7 @@ class ProfileController extends Controller
             'user' => $request->user(),
         ]);
     }
+
     /**
      * Update the user's profile information.
      */

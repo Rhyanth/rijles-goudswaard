@@ -54,14 +54,30 @@
                     <h3 class="text-lg font-semibold mb-2">📍 Routes Beheren</h3>
                     <p class="text-gray-600">Beheer alle rijschool routes</p>
                 </a>
+
                 <!-- Pakketten Beheren Card -->
                 <a href="{{ route('admin.packages.index') }}"
                    class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition">
                     <h3 class="text-lg font-semibold mb-2">📦 Pakketten Beheren</h3>
                     <p class="text-gray-600">Beheer alle rijexamen pakketten</p>
                 </a>
+<<<<<<< HEAD
+                <!-- Pakketten Beheren Card -->
+                <a href="{{ route('admin.videos.index') }}"
+                   class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-semibold mb-2">💡 quizes Beheren</h3>
+                    <p class="text-gray-600">Beheer alle quizes</p>
+                </a>
+<!-- Pakketten Beheren Card -->
+                <a href="{{ route('admin.videos.index') }}"
+                   class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-semibold mb-2">📸Video's beheren</h3>
+                    <p class="text-gray-600">Beheer alle  video's</p>
+                </a>
+=======
 
 
+>>>>>>> 589504884c8b7280dd5eb57f5109dd6c0e5327b6
             </div>
 
             <!-- Activiteiten Tabel -->

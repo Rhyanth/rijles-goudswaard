@@ -28,7 +28,8 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('triallessons.store') }}"
+        <form method="POST" action="{{ route('proefles.store') }}"
+
             class="bg-white p-8 rounded-2xl shadow-md border border-slate-200 mb-12">
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -24,6 +24,10 @@
         <a href="{{ route('home') }}" class="hover:text-blue-700">Home</a>
         <a href="{{ route('about') }}" class="hover:text-blue-700">Over Ons</a>
         <a href="{{ route('tarieven') }}" class="hover:text-blue-700">Tarieven</a>
+<<<<<<< HEAD
+=======
+        <a href="{{ route('tarieven') }}" class="hover:text-blue-700">Tarieven*</a>
+>>>>>>> 14417e9509b30b4f92bdc0ac7cb9e96413493ddc
         <a href="{{ route('contact') }}" class="hover:text-blue-700">Contact</a>
 
 
