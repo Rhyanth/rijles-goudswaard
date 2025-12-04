@@ -15,7 +15,16 @@ class ProfileController extends Controller
      * Display the user's profile form.
      */
     public function edit(Request $request): View
+    public function edit(Request $request)
     {
+        // Check of gebruiker admin is
+        if (auth()->user()->role === 'admin') {
+            return view('profile.edit-admin', [
+                'user' => $request->user(),
+            ]);
+        }
+
+        // Voor gewone users
         return view('profile.edit', [
             'user' => $request->user(),
         ]);
