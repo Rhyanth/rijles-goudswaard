@@ -54,6 +54,12 @@
                     <h3 class="text-lg font-semibold mb-2">📍 Routes Beheren</h3>
                     <p class="text-gray-600">Beheer alle rijschool routes</p>
                 </a>
+                <!-- Pakketten Beheren Card -->
+                <a href="{{ route('admin.packages.index') }}"
+                   class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition">
+                    <h3 class="text-lg font-semibold mb-2">📦 Pakketten Beheren</h3>
+                    <p class="text-gray-600">Beheer alle rijexamen pakketten</p>
+                </a>
 
             </div>
 

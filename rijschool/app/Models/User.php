@@ -55,4 +55,16 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+    /**
+     * Een user kan meerdere pakketten kopen via de many-to-many relatie
+     *
+     * Deze relatie koppelt users aan packages via de package_user pivot tabel.
+     * We slaan ook de aankoopdatum op in de pivot tabel via purchased_at.
+     */
+    public function packages()
+    {
+        return $this->belongsToMany(Package::class)
+            ->withPivot('purchased_at')
+            ->withTimestamps();
+    }
 }

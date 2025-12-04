@@ -16,4 +16,11 @@ class Route extends Model
         'description',
         'difficulty',
     ];
+    /**
+     * Een route kan in meerdere pakketten zitten (many-to-many)
+     */
+    public function packages()
+    {
+        return $this->belongsToMany(Package::class);
+    }
 }

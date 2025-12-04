@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
         if (auth()->user()->role === 'admin') {
             return '/admin/dashboard';
         } else {
-            return '/user/home';
+            return '/user/packages';
         }
     }
 }

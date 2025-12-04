@@ -1,20 +1,20 @@
 @extends('layouts.layoutadmin')
 
-@section('topmenu')
-    <nav class="card">
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div class="relative flex items-center justify-between h-16">
-                <div class="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
-                    <div class="sm:block sm:ml-6">
-                        <div class="flex space-x-4">
-                            <a href="{{ route('admin.routes.index') }}" class="text-gray-800 hover:text-teal-600 transition ease-in-out duration-500 px-3 py-2 rounded-md text-sm font-medium">Overzicht Route</a>
-                            <a href="{{ route('admin.routes.create') }}" class="text-gray-800 px-3 py-2 rounded-md text-sm font-medium bg-gray-200" aria-current="page">Route Toevoegen</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+@section('breadcrumb')
+    <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+        <div class="flex items-center space-x-2 text-sm">
+            <a href="{{ route('admin.dashboard') }}" class="text-teal-600 hover:text-teal-700 transition">
+                <i class="fad fa-home mr-1"></i>
+                Dashboard
+            </a>
+            <span class="text-gray-400">/</span>
+            <a href="{{ route('admin.routes.index') }}" class="text-teal-600 hover:text-teal-700 transition">
+                Routes
+            </a>
+            <span class="text-gray-400">/</span>
+            <span class="text-gray-700 font-semibold">Nieuwe Route</span>
         </div>
-    </nav>
+    </div>
 @endsection
 
 @section('content')

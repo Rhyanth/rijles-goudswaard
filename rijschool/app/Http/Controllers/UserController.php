@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Package;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -60,5 +61,14 @@ class UserController extends Controller
     {
         $user->delete();
         return redirect()->route('admin.users.index')->with('success', 'Gebruiker verwijderd.');
+    }
+    /**
+     * Een user kan meerdere pakketten kopen (many-to-many)
+     */
+    public function packages()
+    {
+        return $this->belongsToMany(Package::class)
+            ->withTimestamps()
+            ->withPivot('purchased_at');
     }
 }

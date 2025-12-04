@@ -1,6 +1,6 @@
 <nav class="bg-white shadow p-4 mb-6">
     <div class="container mx-auto flex justify-between items-center">
-        <a href="{{ route('user.home') }}" class="text-xl font-bold">UserHome</a>
+        <a href="{{ route('user.packages') }}" class="text-xl font-bold">mijnpakketten</a>
         <div>
             <span>{{ Auth::user()->name }}</span>
             <a href="{{ route('logout') }}"

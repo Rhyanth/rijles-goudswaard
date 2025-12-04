@@ -1,5 +1,17 @@
 @extends('layouts.layoutadmin')
-
+{{-- Breadcrumb navigatie voor betere oriëntatie --}}
+@section('breadcrumb')
+    <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+        <div class="flex items-center space-x-2 text-sm">
+            <a href="{{ route('admin.dashboard') }}" class="text-teal-600 hover:text-teal-700 transition">
+                <i class="fad fa-home mr-1"></i>
+                Dashboard
+            </a>
+            <span class="text-gray-400">/</span>
+            <span class="text-gray-700 font-semibold">Routes Beheer</span>
+        </div>
+    </div>
+@endsection
 @section('topmenu')
     <nav class="card">
         <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">

@@ -9,24 +9,24 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
-        Schema::create('lesson_user', function (Blueprint $table) {
+        Schema::create('package_user', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('lesson_id')->constrained()->onDelete('cascade');
-            $table->timestamp('completed_at')->nullable();
+            $table->foreignId('package_id')->constrained()->onDelete('cascade');
+            $table->timestamp('purchased_at')->nullable();
             $table->timestamps();
 
-            $table->unique(['user_id', 'lesson_id']);
+            // Zorgt ervoor dat elke combinatie van user en package uniek is
+            $table->unique(['user_id', 'package_id']);
         });
     }
-
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('lesson_user');
+        Schema::dropIfExists('package_user');
     }
 };

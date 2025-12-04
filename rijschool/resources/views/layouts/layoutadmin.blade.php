@@ -9,6 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/apexcharts" defer></script>
     <script src="{{ asset('js/scripts.js') }}" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>>
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
     <!-- end script -->
     <title>Laravel lessenserie</title>
 </head>
@@ -21,88 +22,70 @@
     <!-- logo -->
     <div class="flex-none w-56 flex flex-row items-center">
         <img src="{{ asset('img/Logo-Rijschool-Goudswaard-Wit.png') }}" class="w-10 flex-none">
-        <strong class="capitalize ml-1 flex-1">Rijschool</strong>
+        <strong class="capitalize ml-1 flex-1"></strong>
 
-        <button id="sliderBtn" class="flex-none text-right text-gray-900 hidden md:block">
-            <i class="fad fa-list-ul"></i>
-        </button>
     </div>
     <!-- end logo -->
+    <!-- Desktop User Dropdown (alleen zichtbaar op desktop) -->
+    <div class="flex-1"></div> <!-- spacer om de dropdown naar rechts te duwen -->
 
-    <!-- navbar content toggle -->
-    <button id="navbarToggle" class="hidden md:block md:fixed right-0 mr-6">
-        <i class="fad fa-chevron-double-down"></i>
-    </button>
-    <!-- end navbar content toggle -->
+    <div class="hidden md:block relative" x-data="{ open: false }">
+        <button @click="open = !open" class="flex items-center focus:outline-none">
+            <div class="w-8 h-8 overflow-hidden rounded-full">
+                <img class="w-full h-full object-cover" src="{{ asset('img/user.svg') }}">
+            </div>
+            <div class="ml-2">
+                <h1 class="text-sm text-gray-800 font-semibold">{{ Auth::user()->name ?? 'Guest' }}</h1>
+            </div>
+            <i class="fad fa-chevron-down ml-2 text-xs"></i>
+        </button>
 
-    <!-- navbar content -->
-    <div id="navbar" class="animated md:hidden md:fixed md:top-0 md:w-full md:left-0 md:mt-16 md:border-t md:border-b md:border-gray-200 md:p-10 md:bg-white flex-1 pl-3 flex flex-row flex-wrap justify-between items-center md:flex-col md:items-center">
-        <!-- left -->
-        <div class="text-gray-600 md:w-full md:flex md:flex-row md:justify-evenly md:pb-10 md:mb-10 md:border-b md:border-gray-200">
+        <!-- Dropdown Menu -->
+        <div x-show="open"
+             @click.away="open = false"
+             x-transition:enter="transition ease-out duration-100"
+             x-transition:enter-start="transform opacity-0 scale-95"
+             x-transition:enter-end="transform opacity-100 scale-100"
+             x-transition:leave="transition ease-in duration-75"
+             x-transition:leave-start="transform opacity-100 scale-100"
+             x-transition:leave-end="transform opacity-0 scale-95"
+             class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
+            <div class="py-1">
+                @auth
+                    <a href="{{ route('profile.edit') }}"
+                       class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150">
+                        <i class="fad fa-user-edit text-xs mr-2"></i>
+                        Profiel Bewerken
+                    </a>
+
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150">
+                        <i class="fad fa-tachometer-alt text-xs mr-2"></i>
+                        Admin Dashboard
+                    </a>
+
+                    <hr class="my-1">
+
+                    <a href="{{ route('logout') }}"
+                       onclick="event.preventDefault(); document.getElementById('logout-form-desktop').submit();"
+                       class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150">
+                        <i class="fad fa-user-times text-xs mr-2"></i>
+                        Uitloggen
+                    </a>
+
+                    <form id="logout-form-desktop" action="{{ route('logout') }}" method="POST" class="hidden">
+                        @csrf
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                        Login
+                    </a>
+                @endauth
+            </div>
         </div>
-        <!-- end left -->
-
-        <!-- right -->
-        <div class="flex flex-row-reverse items-center">
-            @guest
-                <div class="w-8 h-8 overflow-hidden rounded-full">
-                    <img class="w-full h-full object-cover" src="{{ asset('img/user.svg') }}" >
-                </div>
-                <div class="ml-2 capitalize flex pr-3">
-                    <h1 class="text-sm text-gray-800 font-semibold m-0 p-0 leading-none">Guest</h1>
-                </div>
-            @else
-                <!-- user -->
-                <div class="dropdown relative md:static">
-
-                    <button class="menu-btn focus:outline-none focus:shadow-outline flex flex-wrap items-center">
-                        <div class="w-8 h-8 overflow-hidden rounded-full">
-                            <img class="w-full h-full object-cover" src="{{ asset('img/user.svg') }}" >
-                        </div>
-
-                        <div class="ml-2 capitalize flex ">
-                            <h1 class="text-sm text-gray-800 font-semibold m-0 p-0 leading-none">{{ Auth::user()->name }}</h1>
-                            <i class="fad fa-chevron-down ml-2 text-xs leading-none"></i>
-                        </div>
-                    </button>
-                    <button class="hidden fixed top-0 left-0 z-10 w-full h-full menu-overflow"></button>
-
-                    <!-- DEZE DIV ONTBREEKT BIJ JOU! -->
-                    <div class="text-gray-500 menu hidden md:mt-10 md:w-full rounded bg-white shadow-md absolute z-20 right-0 w-40 mt-5 py-2 animated faster">
-                        <a href="{{ route('profile.edit') }}" class="px-4 py-2 block capitalize font-medium text-sm tracking-wide bg-white hover:bg-gray-200 hover:text-gray-900 transition-all duration-300 ease-in-out">
-                            <i class="fad fa-user-edit text-xs mr-1"></i>
-                            edit my profile
-                        </a>
-                        <a href="#" class="px-4 py-2 block capitalize font-medium text-sm tracking-wide bg-white hover:bg-gray-200 hover:text-gray-900 transition-all duration-300 ease-in-out">
-                            <i class="fad fa-inbox-in text-xs mr-1"></i>
-                            my inbox
-                        </a>
-                        <a href="#" class="px-4 py-2 block capitalize font-medium text-sm tracking-wide bg-white hover:bg-gray-200 hover:text-gray-900 transition-all duration-300 ease-in-out">
-                            <i class="fad fa-badge-check text-xs mr-1"></i>
-                            tasks
-                        </a>
-                        <a href="#" class="px-4 py-2 block capitalize font-medium text-sm tracking-wide bg-white hover:bg-gray-200 hover:text-gray-900 transition-all duration-300 ease-in-out">
-                            <i class="fad fa-comment-alt-dots text-xs mr-1"></i>
-                            chats
-                        </a>
-                        <hr>
-                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-                           class="px-4 py-2 block capitalize font-medium text-sm tracking-wide bg-white hover:bg-gray-200 hover:text-gray-900 transition-all duration-300 ease-in-out">
-                            <i class="fad fa-user-times text-xs mr-1"></i>
-                            log out
-                        </a>
-                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                            @csrf
-                        </form>
-                    </div> <!-- SLUIT TAG HIER -->
-                </div>
-            @endguest
-            <!-- end user -->
-
-        </div>
-        <!-- end right -->
     </div>
-    <!-- end navbar content -->
+    <!-- End Desktop User Dropdown -->
+
 </div>
 <!-- end navbar -->
 <!-- strat wrapper -->
@@ -154,6 +137,7 @@
     <div class="bg-gray-100 flex-1 p-6 md:mt-16">
 
         @yield('topmenu')
+        @yield('breadcrumb')
         @yield('content')
 
     </div>
