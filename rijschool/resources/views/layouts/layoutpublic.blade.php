@@ -23,7 +23,7 @@
     <div class="flex items-center space-x-6 text-sm font-medium">
         <a href="{{ route('home') }}" class="hover:text-blue-700">Home</a>
         <a href="{{ route('about') }}" class="hover:text-blue-700">Over Ons</a>
-        <a href="{{ route('tarieven') }}" class="hover:text-blue-700">Tarieven</a>
+        <a href="{{ route('tarieven') }}" class="hover:text-blue-700">Tarieven*</a>
         <a href="{{ route('contact') }}" class="hover:text-blue-700">Contact</a>
 
 

@@ -61,6 +61,7 @@
                     <p class="text-gray-600">Beheer alle rijexamen pakketten</p>
                 </a>
 
+
             </div>
 
             <!-- Activiteiten Tabel -->
