@@ -1,4 +1,4 @@
-@extends('layouts.layoutpublic')
+@extends('layouts.layoutuser')
 
 @section('content')
     <div class="min-h-screen bg-gray-50 py-12">
@@ -22,7 +22,7 @@
                             </svg>
                         </div>
                         <div class="ml-4 flex-1">
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">✨ Aankoop Voltooid!</h3>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">✨ Welkom!</h3>
                             <p class="text-gray-700 leading-relaxed">{{ session('success') }}</p>
                             <div class="mt-4 pt-4 border-t border-teal-200">
                                 <p class="text-sm text-gray-600">
@@ -36,8 +36,7 @@
             {{-- Check of de gebruiker überhaupt pakketten heeft --}}
             @if($packages->count() > 0)
                 {{-- Toon statistiek over het totaal aantal routes beschikbaar --}}
-                <div class="bg-gradient-to-r from-teal-500 to-teal-600 rounded-lg shadow-md p-6 mb-8 text-white">
-                    <div class="flex items-center justify-between">
+                <div style="background: linear-gradient(to right, #1e40af, #0d9488);" class="rounded-lg shadow-md p-6 mb-8 text-white">                    <div class="flex items-center justify-between">
                         <div>
                             <p class="text-teal-100 text-sm font-medium">Jouw leerbibliotheek</p>
                             <p class="text-3xl font-bold mt-1">
@@ -128,9 +127,7 @@
                                     </div>
                                 @else
                                     <div class="text-center py-8 text-gray-500">
-                                        <svg class="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                        </svg>
+
                                         <p>Er zijn nog geen routes toegevoegd aan dit pakket.</p>
                                     </div>
                                 @endif
